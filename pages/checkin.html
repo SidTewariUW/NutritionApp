@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f749">
+  <title>Go Macro - Check-in</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+  <main class="site-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1 class="brand-title">ENERGY CHECK-IN TERMINAL</h1>
+          <p class="brand-sub">Capture capacity before making food decisions.</p>
+        </div>
+        <p id="todayStamp" class="status-stamp"></p>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary">
+        <a class="nav-link" data-page="home" href="/index.html">Hub</a>
+        <a class="nav-link" data-page="checkin" href="/pages/checkin.html">Check-in</a>
+        <a class="nav-link" data-page="shuffle" href="/pages/shuffle.html">Shuffle</a>
+        <a class="nav-link" data-page="habit" href="/pages/habit.html">Habits</a>
+        <a class="nav-link" data-page="scanner" href="/pages/scanner.html">Scanner</a>
+        <a class="nav-link" data-page="nudges" href="/pages/nudges.html">Nudges</a>
+        <a class="nav-link" data-page="planner" href="/pages/planner.html">Planner</a>
+      </nav>
+    </header>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Current Capacity</h2>
+          <p class="card-note">Save one check-in daily</p>
+        </div>
+        <div id="energyButtons" class="chips">
+          <button class="tag-btn" data-energy="Low">Low</button>
+          <button class="tag-btn" data-energy="Medium">Medium</button>
+          <button class="tag-btn" data-energy="High">High</button>
+        </div>
+
+        <div class="field-grid two">
+          <label for="stressInput">
+            Stress Load (1-5)
+            <input id="stressInput" type="range" min="1" max="5" value="3">
+          </label>
+          <label for="sleepInput">
+            Sleep Hours
+            <input id="sleepInput" type="number" min="3" max="12" step="0.5" value="7">
+          </label>
+        </div>
+
+        <div class="field-grid two">
+          <label for="moodInput">
+            Mood
+            <select id="moodInput"></select>
+          </label>
+          <label for="focusWindowInput">
+            Focus Window
+            <select id="focusWindowInput">
+              <option>Morning</option>
+              <option selected>Midday</option>
+              <option>Evening</option>
+              <option>Night</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="notesInput">
+          Notes
+          <textarea id="notesInput" placeholder="What is making food decisions difficult right now?"></textarea>
+        </label>
+
+        <div class="button-row">
+          <button id="saveCheckinBtn" class="btn btn-primary">Save Check-in</button>
+          <a class="btn" href="/pages/shuffle.html">Run Shuffle with This State</a>
+        </div>
+        <p id="checkinStatus" class="status-line"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Readiness Telemetry</h2>
+          <p class="card-note">Trend and guidance</p>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <p class="kpi-label">Readiness</p>
+            <p id="readinessValue" class="kpi-value">0%</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">Streak Tier</p>
+            <p id="tierValue" class="kpi-value">Rookie</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">Stress</p>
+            <p id="stressValue" class="kpi-value">3</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">Sleep</p>
+            <p id="sleepValue" class="kpi-value">7h</p>
+          </div>
+        </div>
+        <div id="trendBars" class="mini-bars"></div>
+        <div id="checkinAdvice" class="list" style="margin-top: 10px;"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Check-in History</h2>
+        <p class="card-note">Last 10 records</p>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Energy</th>
+            <th>Stress</th>
+            <th>Mood</th>
+            <th>Sleep</th>
+            <th>Focus</th>
+          </tr>
+        </thead>
+        <tbody id="checkinHistoryBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/checkin-page.js"></script>
+</body>
+</html>

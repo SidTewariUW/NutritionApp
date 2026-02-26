@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f749">
+  <title>Go Macro - Weekly Planner</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+  <main class="site-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1 class="brand-title">TACTICAL WEEKLY PLANNER</h1>
+          <p class="brand-sub">Build meal coverage, then auto-generate shopping.</p>
+        </div>
+        <p id="todayStamp" class="status-stamp"></p>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary">
+        <a class="nav-link" data-page="home" href="/index.html">Hub</a>
+        <a class="nav-link" data-page="checkin" href="/pages/checkin.html">Check-in</a>
+        <a class="nav-link" data-page="shuffle" href="/pages/shuffle.html">Shuffle</a>
+        <a class="nav-link" data-page="habit" href="/pages/habit.html">Habits</a>
+        <a class="nav-link" data-page="scanner" href="/pages/scanner.html">Scanner</a>
+        <a class="nav-link" data-page="nudges" href="/pages/nudges.html">Nudges</a>
+        <a class="nav-link" data-page="planner" href="/pages/planner.html">Planner</a>
+      </nav>
+    </header>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Assign Meal Slot</h2>
+          <p class="card-note">Compose weekly plan</p>
+        </div>
+        <div class="field-grid two">
+          <label for="dayInput">
+            Day
+            <select id="dayInput"></select>
+          </label>
+          <label for="slotInput">
+            Slot
+            <select id="slotInput"></select>
+          </label>
+        </div>
+        <label for="recipeInput">
+          Recipe
+          <select id="recipeInput"></select>
+        </label>
+        <div class="button-row">
+          <button id="assignBtn" class="btn btn-primary">Assign</button>
+          <button id="clearSlotBtn" class="btn">Clear Slot</button>
+          <button id="clearWeekBtn" class="btn btn-danger">Clear Week</button>
+        </div>
+        <p id="plannerStatus" class="status-line"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Shopping Intelligence</h2>
+          <p class="card-note">Auto list from weekly plan and pantry</p>
+        </div>
+        <div class="button-row">
+          <button id="generateShoppingBtn" class="btn btn-primary">Generate List</button>
+        </div>
+        <div class="field-grid two" style="margin-top: 10px;">
+          <label for="manualItemInput">
+            Add item
+            <input id="manualItemInput" type="text" placeholder="e.g. avocado">
+          </label>
+          <label for="manualQtyInput">
+            Qty
+            <input id="manualQtyInput" type="number" min="1" value="1">
+          </label>
+        </div>
+        <button id="addShoppingItemBtn" class="btn" style="margin-top: 8px;">Add Manual Item</button>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Weekly Meal Grid</h2>
+        <p class="card-note">Current assignments</p>
+      </div>
+      <div id="planGrid" class="planner-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Shopping List</h2>
+        <p class="card-note">Toggle purchased state</p>
+      </div>
+      <div id="shoppingList" class="list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/planner-page.js"></script>
+</body>
+</html>

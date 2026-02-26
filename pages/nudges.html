@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f749">
+  <title>Go Macro - Smart Nudges</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+  <main class="site-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1 class="brand-title">SMART NUDGE NETWORK</h1>
+          <p class="brand-sub">Schedule-based reminders with quiet windows and tone control.</p>
+        </div>
+        <p id="todayStamp" class="status-stamp"></p>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary">
+        <a class="nav-link" data-page="home" href="/index.html">Hub</a>
+        <a class="nav-link" data-page="checkin" href="/pages/checkin.html">Check-in</a>
+        <a class="nav-link" data-page="shuffle" href="/pages/shuffle.html">Shuffle</a>
+        <a class="nav-link" data-page="habit" href="/pages/habit.html">Habits</a>
+        <a class="nav-link" data-page="scanner" href="/pages/scanner.html">Scanner</a>
+        <a class="nav-link" data-page="nudges" href="/pages/nudges.html">Nudges</a>
+        <a class="nav-link" data-page="planner" href="/pages/planner.html">Planner</a>
+      </nav>
+    </header>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Nudge Profile</h2>
+          <p class="card-note">Communication behavior</p>
+        </div>
+        <form id="nudgeForm" class="field-grid">
+          <label for="phoneInput">
+            Contact
+            <input id="phoneInput" type="tel" placeholder="+1 555 010 2222" required>
+          </label>
+          <div class="field-grid two">
+            <label for="channelInput">
+              Channel
+              <select id="channelInput">
+                <option>SMS</option>
+                <option>Push</option>
+                <option>Email</option>
+              </select>
+            </label>
+            <label for="toneInput">
+              Tone
+              <select id="toneInput">
+                <option>Supportive</option>
+                <option>Direct</option>
+                <option>Tactical</option>
+              </select>
+            </label>
+          </div>
+          <label for="timesInput">
+            Reminder times (24h, comma-separated)
+            <input id="timesInput" type="text" placeholder="09:00, 13:30, 19:15" required>
+          </label>
+          <div class="field-grid two">
+            <label for="quietStartInput">
+              Quiet start
+              <input id="quietStartInput" type="time" value="22:00">
+            </label>
+            <label for="quietEndInput">
+              Quiet end
+              <input id="quietEndInput" type="time" value="07:00">
+            </label>
+          </div>
+          <div class="chips">
+            <label class="chip" style="display:flex;align-items:center;gap:6px;">
+              <input id="studyModeInput" type="checkbox" checked>
+              Study Mode
+            </label>
+            <label class="chip" style="display:flex;align-items:center;gap:6px;">
+              <input id="recoveryModeInput" type="checkbox" checked>
+              Recovery Mode
+            </label>
+          </div>
+          <div class="button-row">
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+            <button type="button" id="testNudgeBtn" class="btn">Send Test Nudge</button>
+          </div>
+        </form>
+        <p id="nudgeStatus" class="status-line"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Queue Preview</h2>
+          <p class="card-note">Upcoming sends and suppressions</p>
+        </div>
+        <div id="nudgeQueue" class="list"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Simulation Log</h2>
+        <p class="card-note">Prototype delivery history</p>
+      </div>
+      <div id="nudgeLogList" class="list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/nudges-page.js"></script>
+</body>
+</html>

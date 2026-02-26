@@ -1,0 +1,87 @@
+:root {
+  --bg-0: #04060a;
+  --bg-1: #09101a;
+  --bg-2: #0f1b2d;
+  --panel: #0d1625;
+  --panel-2: #111d30;
+  --line: #2a4466;
+  --text: #d8e5ff;
+  --muted: #90a7cb;
+  --brand: #f5f749;
+  --brand-2: #00e5ff;
+  --ok: #37f3a1;
+  --warn: #ff6c8b;
+  --radius: 14px;
+  --mono: "Share Tech Mono", Consolas, "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Rajdhani", "Segoe UI", Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at 5% 5%, rgba(0, 229, 255, 0.15), transparent 28%),
+    radial-gradient(circle at 90% 0%, rgba(245, 247, 73, 0.11), transparent 32%),
+    linear-gradient(150deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.02) 0,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  opacity: 0.24;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Orbitron", "Exo 2", "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}

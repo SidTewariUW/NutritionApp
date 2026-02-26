@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f749">
+  <title>Go Macro Ops Hub</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+  <main class="site-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1 class="brand-title">GO MACRO OPS HUB</h1>
+          <p class="brand-sub">Cyber nutrition command center for high-stress weeks.</p>
+        </div>
+        <div>
+          <p id="todayStamp" class="status-stamp"></p>
+          <div class="button-row">
+            <button id="resetStateBtn" class="btn btn-danger">Reset Data + Cache</button>
+          </div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary">
+        <a class="nav-link" data-page="home" href="/index.html">Hub</a>
+        <a class="nav-link" data-page="checkin" href="/pages/checkin.html">Check-in</a>
+        <a class="nav-link" data-page="shuffle" href="/pages/shuffle.html">Shuffle</a>
+        <a class="nav-link" data-page="habit" href="/pages/habit.html">Habits</a>
+        <a class="nav-link" data-page="scanner" href="/pages/scanner.html">Scanner</a>
+        <a class="nav-link" data-page="nudges" href="/pages/nudges.html">Nudges</a>
+        <a class="nav-link" data-page="planner" href="/pages/planner.html">Planner</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Mission Control</h2>
+        <p class="card-note">Live app snapshot</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <p class="kpi-label">Readiness Index</p>
+          <p id="kpiReadiness" class="kpi-value">0%</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">Current Streak</p>
+          <p id="kpiStreak" class="kpi-value">0</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">Hydration Today</p>
+          <p id="kpiHydration" class="kpi-value">0 ml</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">Accepted Meals</p>
+          <p id="kpiAccepted" class="kpi-value">0</p>
+        </div>
+      </div>
+      <p class="status-line">Tier: <strong id="kpiTier">Rookie</strong> | Pantry: <strong id="kpiPantry">0</strong> items</p>
+    </section>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h3>Quick Launch</h3>
+          <p class="card-note">Jump into active workflows</p>
+        </div>
+        <div class="button-row">
+          <a class="btn btn-primary" href="/pages/checkin.html">New Check-in</a>
+          <a class="btn" href="/pages/shuffle.html">Run Shuffle</a>
+          <a class="btn" href="/pages/planner.html">Plan Week</a>
+        </div>
+        <p class="status-line" id="quickStatus"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>Next Nudge Queue</h3>
+          <p class="card-note">Upcoming reminders</p>
+        </div>
+        <div id="homeQueue" class="list"></div>
+      </article>
+    </section>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h3>Recent Check-ins</h3>
+          <p class="card-note">Last 5 entries</p>
+        </div>
+        <div id="recentCheckins" class="list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>Priority Recommendation</h3>
+          <p class="card-note">Generated from your current state</p>
+        </div>
+        <div id="homeRecommendation" class="recipe-card"></div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/dashboard.js"></script>
+</body>
+</html>

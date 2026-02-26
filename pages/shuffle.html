@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f749">
+  <title>Go Macro - Shuffle Engine</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+  <main class="site-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1 class="brand-title">SHUFFLE DECISION ENGINE</h1>
+          <p class="brand-sub">One recommendation at a time with adaptive constraints.</p>
+        </div>
+        <p id="todayStamp" class="status-stamp"></p>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary">
+        <a class="nav-link" data-page="home" href="/index.html">Hub</a>
+        <a class="nav-link" data-page="checkin" href="/pages/checkin.html">Check-in</a>
+        <a class="nav-link" data-page="shuffle" href="/pages/shuffle.html">Shuffle</a>
+        <a class="nav-link" data-page="habit" href="/pages/habit.html">Habits</a>
+        <a class="nav-link" data-page="scanner" href="/pages/scanner.html">Scanner</a>
+        <a class="nav-link" data-page="nudges" href="/pages/nudges.html">Nudges</a>
+        <a class="nav-link" data-page="planner" href="/pages/planner.html">Planner</a>
+      </nav>
+    </header>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Mission Filters</h2>
+          <p class="card-note">Tune recommendation scope</p>
+        </div>
+        <div id="filterTags" class="chips"></div>
+        <div class="field-grid two" style="margin-top: 10px;">
+          <label for="maxMinutesInput">
+            Max prep minutes
+            <select id="maxMinutesInput">
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="25">25</option>
+              <option value="35" selected>35</option>
+              <option value="60">60</option>
+            </select>
+          </label>
+          <label for="pantryOnlyInput">
+            Pantry-focused mode
+            <select id="pantryOnlyInput">
+              <option value="off" selected>Off</option>
+              <option value="on">On</option>
+            </select>
+          </label>
+        </div>
+        <p id="filterStatus" class="status-line"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Prep Sprint</h2>
+          <p class="card-note">Convert decision into action</p>
+        </div>
+        <div class="field-grid">
+          <label for="sprintDurationInput">
+            Sprint duration (minutes)
+            <select id="sprintDurationInput">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+        </div>
+        <p id="sprintClock" class="kpi-value mono" style="margin-top: 8px;">10:00</p>
+        <div class="button-row">
+          <button id="sprintStartBtn" class="btn btn-primary">Start</button>
+          <button id="sprintPauseBtn" class="btn">Pause</button>
+          <button id="sprintResetBtn" class="btn">Reset</button>
+        </div>
+        <p id="sprintStatus" class="status-line"></p>
+      </article>
+    </section>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Recommendation Card</h2>
+          <p class="card-note">AI-style meal mission</p>
+        </div>
+        <div id="recipeCard" class="recipe-card"></div>
+        <p class="status-line">Mission confidence</p>
+        <div class="bar-wrap"><div id="confidenceFill" class="bar-fill"></div></div>
+        <p id="confidenceValue" class="status-line mono"></p>
+        <div class="button-row">
+          <button id="shuffleBtn" class="btn btn-primary">Shuffle</button>
+          <button id="acceptBtn" class="btn">Accept Mission</button>
+          <button id="saveBtn" class="btn">Save to Loadout</button>
+        </div>
+        <p id="shuffleStatus" class="status-line"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Saved Loadout</h2>
+          <p class="card-note">Reusable quick picks</p>
+        </div>
+        <div id="loadoutList" class="list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/shuffle-page.js"></script>
+</body>
+</html>

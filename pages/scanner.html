@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f749">
+  <title>Go Macro - Fridge Scanner</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+  <main class="site-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1 class="brand-title">FRIDGE SCANNER LAB</h1>
+          <p class="brand-sub">Mock computer vision with pantry memory sync.</p>
+        </div>
+        <p id="todayStamp" class="status-stamp"></p>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary">
+        <a class="nav-link" data-page="home" href="/index.html">Hub</a>
+        <a class="nav-link" data-page="checkin" href="/pages/checkin.html">Check-in</a>
+        <a class="nav-link" data-page="shuffle" href="/pages/shuffle.html">Shuffle</a>
+        <a class="nav-link" data-page="habit" href="/pages/habit.html">Habits</a>
+        <a class="nav-link" data-page="scanner" href="/pages/scanner.html">Scanner</a>
+        <a class="nav-link" data-page="nudges" href="/pages/nudges.html">Nudges</a>
+        <a class="nav-link" data-page="planner" href="/pages/planner.html">Planner</a>
+      </nav>
+    </header>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Scan Control</h2>
+          <p class="card-note">Upload + confidence threshold</p>
+        </div>
+        <div class="field-grid">
+          <label for="fridgeInput">
+            Fridge image
+            <input id="fridgeInput" type="file" accept="image/*">
+          </label>
+          <label for="sensitivityInput">
+            Detector sensitivity
+            <input id="sensitivityInput" type="range" min="45" max="90" value="60">
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="scanBtn" class="btn btn-primary">Run Scan</button>
+          <button id="syncPantryBtn" class="btn">Sync Pantry</button>
+          <button id="clearPantryBtn" class="btn btn-danger">Clear Pantry</button>
+        </div>
+        <p id="scanStatus" class="status-line"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Detected Ingredients</h2>
+          <p class="card-note">Confidence view</p>
+        </div>
+        <div id="detectionList" class="list"></div>
+      </article>
+    </section>
+
+    <section class="page-grid two-col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Recipe Suggestions</h2>
+          <p class="card-note">Matched by overlap</p>
+        </div>
+        <div id="scannerSuggestions" class="list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Pantry Memory</h2>
+          <p class="card-note">Persistent ingredient store</p>
+        </div>
+        <div id="pantryList" class="list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/scanner-page.js"></script>
+</body>
+</html>
